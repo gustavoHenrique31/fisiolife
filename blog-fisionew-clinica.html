@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Fisionew Clínica - Fisioterapia e Saúde</title>
+    <meta name="description" content="Blog da Fisionew Clínica: artigos sobre fisioterapia, tratamentos, dicas de saúde e bem-estar. Agende sua consulta via WhatsApp.">
+    <!-- Open Graph -->
+    <meta property="og:title" content="Blog Fisionew Clínica">
+    <meta property="og:description" content="Artigos sobre fisioterapia e saúde. Fale com um especialista pelo WhatsApp.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://fisionewclinica.com.br">
+    <meta property="og:image" content="https://picsum.photos/1200/630?random=1">
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "MedicalWebPage",
+      "name": "Blog Fisionew Clínica",
+      "description": "Artigos sobre fisioterapia, tratamentos e saúde.",
+      "author": {
+        "@type": "Organization",
+        "name": "Fisionew Clínica"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Fisionew Clínica"
+      }
+    }
+    </script>
+    <!-- Favicon SVG embutido -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%232563eb'/%3E%3Ctext x='50' y='68' text-anchor='middle' font-size='50' fill='white' font-family='Arial'%3EF%3C/text%3E%3C/svg%3E">
+    <link rel="shortcut icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%232563eb'/%3E%3Ctext x='50' y='68' text-anchor='middle' font-size='50' fill='white' font-family='Arial'%3EF%3C/text%3E%3C/svg%3E">
+    <style>
+        /* ===== RESET & BASE ===== */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --color-primary: #2563eb;
+            --color-primary-dark: #1d4ed8;
+            --color-bg: #ffffff;
+            --color-bg-alt: #f8fafc;
+            --color-text: #1e293b;
+            --color-text-light: #64748b;
+            --color-border: #e2e8f0;
+            --color-card-bg: #ffffff;
+            --color-card-shadow: rgba(0,0,0,0.05);
+            --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            --transition: all 0.3s ease;
+            --radius: 12px;
+            --max-width: 1200px;
+        }
+        [data-theme="dark"] {
+            --color-bg: #0f172a;
+            --color-bg-alt: #1e293b;
+            --color-text: #e2e8f0;
+            --color-text-light: #94a3b8;
+            --color-border: #334155;
+            --color-card-bg: #1e293b;
+            --color-card-shadow: rgba(0,0,0,0.2);
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-sans);
+            background: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.7;
+            transition: var(--transition);
+        }
+        a { color: var(--color-primary); text-decoration: none; }
+        a:hover { color: var(--color-primary-dark); }
+        img { max-width: 100%; height: auto; display: block; }
+        button { cursor: pointer; font-family: inherit; border: none; background: none; }
+        input, textarea { font-family: inherit; }
+
+        /* ===== SCROLL REVEAL ===== */
+        .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* ===== HEADER FIXO ===== */
+        header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: var(--color-bg);
+            border-bottom: 1px solid var(--color-border);
+            transition: var(--transition);
+            backdrop-filter: blur(12px);
+            background: rgba(255,255,255,0.95);
+        }
+        [data-theme="dark"] header { background: rgba(15,23,42,0.95); }
+        .header-inner {
+            max-width: var(--max-width); margin: 0 auto; padding: 0 24px;
+            display: flex; align-items: center; justify-content: space-between;
+            height: 70px;
+        }
+        .logo { font-size: 1.5rem; font-weight: 800; color: var(--color-primary); letter-spacing: -0.5px; }
+        .logo span { color: var(--color-text); }
+        nav { display: flex; align-items: center; gap: 8px; }
+        nav a {
+            padding: 8px 16px; border-radius: 8px; font-size: 0.9rem; font-weight: 500;
+            color: var(--color-text); transition: var(--transition);
+        }
+        nav a:hover { background: var(--color-bg-alt); color: var(--color-primary); }
+        .header-actions { display: flex; align-items: center; gap: 12px; }
+        .search-btn, .theme-btn {
+            width: 40px; height: 40px; border-radius: 50%; display: flex;
+            align-items: center; justify-content: center; transition: var(--transition);
+            color: var(--color-text); font-size: 1.1rem;
+        }
+        .search-btn:hover, .theme-btn:hover { background: var(--color-bg-alt); }
+        .menu-btn { display: none; flex-direction: column; gap: 4px; padding: 8px; }
+        .menu-btn span { width: 22px; height: 2px; background: var(--color-text); border-radius: 2px; transition: var(--transition); }
+
+        /* ===== SEARCH OVERLAY ===== */
+        .search-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.6); backdrop-filter: blur(8px);
+            z-index: 2000; display: none; justify-content: center; align-items: flex-start;
+            padding-top: 120px;
+        }
+        .search-overlay.active { display: flex; }
+        .search-box {
+            background: var(--color-card-bg); padding: 20px 24px; border-radius: 16px;
+            width: 90%; max-width: 600px; box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+        .search-box input {
+            width: 100%; padding: 14px 16px; font-size: 1.1rem; border: 1px solid var(--color-border);
+            border-radius: 10px; background: var(--color-bg); color: var(--color-text);
+            outline: none; transition: var(--transition);
+        }
+        .search-box input:focus { border-color: var(--color-primary); }
+        .search-results { margin-top: 16px; max-height: 400px; overflow-y: auto; }
+        .search-results a {
+            display: block; padding: 12px 0; border-bottom: 1px solid var(--color-border);
+            color: var(--color-text); transition: var(--transition);
+        }
+        .search-results a:hover { color: var(--color-primary); }
+
+        /* ===== HERO ===== */
+        .hero {
+            padding: 120px 24px 80px;
+            background: linear-gradient(135deg, var(--color-primary) 0%, #7c3aed 100%);
+            color: white; text-align: center; position: relative; overflow: hidden;
+        }
+        .hero::after {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: url('https://picsum.photos/1920/800?random=2') center/cover no-repeat;
+            opacity: 0.2; mix-blend-mode: overlay;
+        }
+        .hero-content { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+        .hero h1 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800; line-height: 1.2; margin-bottom: 16px; }
+        .hero p { font-size: 1.2rem; opacity: 0.9; margin-bottom: 32px; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .hero .btn {
+            display: inline-block; padding: 14px 32px; background: white; color: var(--color-primary);
+            font-weight: 600; border-radius: 50px; font-size: 1rem; transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .hero .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,0.3); }
+
+        /* ===== WHATSAPP FIXO ===== */
+        .whatsapp-float {
+            position: fixed; bottom: 24px; right: 24px; z-index: 999;
+            width: 60px; height: 60px; background: #25D366; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 20px rgba(37,211,102,0.4); transition: var(--transition);
+            color: white; font-size: 1.8rem;
+        }
+        .whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 6px 30px rgba(37,211,102,0.6); }
+
+        /* ===== MAIN LAYOUT ===== */
+        .main-container {
+            max-width: var(--max-width); margin: 0 auto; padding: 40px 24px;
+            display: grid; grid-template-columns: 1fr 320px; gap: 40px;
+        }
+        @media (max-width: 900px) { .main-container { grid-template-columns: 1fr; } }
+
+        /* ===== ARTIGOS GRID ===== */
+        .blog-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        .blog-card {
+            background: var(--color-card-bg); border-radius: var(--radius);
+            overflow: hidden; border: 1px solid var(--color-border);
+            transition: var(--transition); cursor: pointer;
+        }
+        .blog-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px var(--color-card-shadow); }
+        .blog-card img { width: 100%; height: 200px; object-fit: cover; }
+        .card-body { padding: 20px; }
+        .card-category {
+            display: inline-block; padding: 4px 12px; border-radius: 20px;
+            font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
+            background: var(--color-primary); color: white; margin-bottom: 8px;
+        }
+        .card-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; line-height: 1.4; }
+        .card-excerpt { font-size: 0.9rem; color: var(--color-text-light); margin-bottom: 12px; }
+        .card-meta {
+            display: flex; gap: 16px; font-size: 0.8rem; color: var(--color-text-light);
+        }
+        .card-meta span { display: flex; align-items: center; gap: 4px; }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar-section {
+            background: var(--color-card-bg); border-radius: var(--radius);
+            padding: 24px; border: 1px solid var(--color-border); margin-bottom: 24px;
+        }
+        .sidebar-section h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 2px solid var(--color-primary); }
+        .sidebar-section ul { list-style: none; }
+        .sidebar-section li { padding: 8px 0; border-bottom: 1px solid var(--color-border); }
+        .sidebar-section li:last-child { border-bottom: none; }
+        .sidebar-section li a { color: var(--color-text); font-size: 0.95rem; transition: var(--transition); display: flex; align-items: center; gap: 8px; }
+        .sidebar-section li a:hover { color: var(--color-primary); }
+        .popular-item { display: flex; gap: 12px; align-items: center; }
+        .popular-item img { width: 60px; height: 60px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
+
+        /* ===== SEÇÃO VÍDEOS ===== */
+        .video-section {
+            max-width: var(--max-width); margin: 0 auto; padding: 40px 24px;
+        }
+        .video-section h2 { font-size: 1.8rem; font-weight: 700; margin-bottom: 8px; }
+        .video-section p { color: var(--color-text-light); margin-bottom: 24px; }
+        .video-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px;
+        }
+        .video-card {
+            background: var(--color-card-bg); border-radius: var(--radius);
+            border: 1px solid var(--color-border); overflow: hidden; transition: var(--transition);
+        }
+        .video-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px var(--color-card-shadow); }
+        .video-card img { width: 100%; height: 180px; object-fit: cover; }
+        .video-card .card-body { padding: 16px; }
+        .video-card h3 { font-size: 1rem; font-weight: 600; }
+
+        /* ===== NEWSLETTER ===== */
+        .newsletter {
+            background: linear-gradient(135deg, var(--color-primary), #7c3aed);
+            padding: 48px 24px; text-align: center; color: white;
+        }
+        .newsletter h2 { font-size: 1.8rem; font-weight: 700; margin-bottom: 8px; }
+        .newsletter p { opacity: 0.9; margin-bottom: 24px; }
+        .newsletter-form { display: flex; max-width: 500px; margin: 0 auto; gap: 8px; }
+        .newsletter-form input {
+            flex: 1; padding: 14px 20px; border-radius: 50px; border: none; font-size: 1rem;
+            outline: none;
+        }
+        .newsletter-form button {
+            padding: 14px 28px; border-radius: 50px; background: white; color: var(--color-primary);
+            font-weight: 600; transition: var(--transition); border: none;
+        }
+        .newsletter-form button:hover { background: #f1f5f9; }
+
+        /* ===== PAGINAÇÃO ===== */
+        .pagination {
+            display: flex; justify-content: center; gap: 8px; margin-top: 40px; flex-wrap: wrap;
+        }
+        .pagination button {
+            padding: 8px 16px; border-radius: 8px; border: 1px solid var(--color-border);
+            background: var(--color-card-bg); color: var(--color-text);
+            transition: var(--transition); font-weight: 500;
+        }
+        .pagination button.active { background: var(--color-primary); color: white; border-color: var(--color-primary); }
+        .pagination button:hover:not(.active) { background: var(--color-bg-alt); }
+
+        /* ===== ARTIGO COMPLETO (SPA) ===== */
+        .article-view { display: none; }
+        .article-view.active { display: block; }
+        .article-breadcrumb {
+            display: flex; gap: 8px; font-size: 0.9rem; color: var(--color-text-light);
+            margin-bottom: 24px; flex-wrap: wrap;
+        }
+        .article-breadcrumb a { color: var(--color-text-light); }
+        .article-breadcrumb a:hover { color: var(--color-primary); }
+        .article-header { margin-bottom: 32px; }
+        .article-header h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; line-height: 1.3; }
+        .article-meta { display: flex; gap: 16px; margin: 16px 0; font-size: 0.9rem; color: var(--color-text-light); flex-wrap: wrap; }
+        .article-meta span { display: flex; align-items: center; gap: 4px; }
+        .article-tags { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+        .article-tags span {
+            padding: 4px 12px; background: var(--color-bg-alt); border-radius: 20px;
+            font-size: 0.8rem; color: var(--color-text-light);
+        }
+        .article-image { border-radius: var(--radius); margin-bottom: 24px; max-height: 500px; object-fit: cover; width: 100%; }
+        .article-content { font-size: 1.05rem; line-height: 1.8; }
+        .article-content p { margin-bottom: 16px; color: var(--color-text); }
+        .article-content h2 { font-size: 1.5rem; font-weight: 700; margin: 24px 0 12px; }
+        .article-content ul { padding-left: 20px; margin-bottom: 16px; }
+        .share-buttons { display: flex; gap: 12px; margin: 32px 0; flex-wrap: wrap; }
+        .share-buttons button {
+            padding: 8px 16px; border-radius: 8px; border: 1px solid var(--color-border);
+            background: var(--color-bg-alt); color: var(--color-text);
+            font-size: 0.9rem; transition: var(--transition);
+        }
+        .share-buttons button:hover { background: var(--color-primary); color: white; border-color: var(--color-primary); }
+
+        /* ===== COMENTÁRIOS ===== */
+        .comments { margin-top: 40px; }
+        .comments h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 16px; }
+        .comment { padding: 16px 0; border-bottom: 1px solid var(--color-border); }
+        .comment .author { font-weight: 600; }
+        .comment .text { margin: 4px 0; }
+        .comment .date { font-size: 0.8rem; color: var(--color-text-light); }
+        .comment-form { margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+        .comment-form input, .comment-form textarea {
+            padding: 12px 16px; border: 1px solid var(--color-border); border-radius: 8px;
+            background: var(--color-bg); color: var(--color-text); resize: vertical;
+        }
+        .comment-form button {
+            padding: 12px 24px; background: var(--color-primary); color: white;
+            border-radius: 8px; font-weight: 600; align-self: flex-start;
+            transition: var(--transition);
+        }
+        .comment-form button:hover { background: var(--color-primary-dark); }
+
+        /* ===== RELATED ===== */
+        .related { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--color-border); }
+        .related h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 16px; }
+        .related-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); gap: 16px; }
+
+        /* ===== BACK TO TOP ===== */
+        .back-to-top {
+            position: fixed; bottom: 100px; right: 24px; z-index: 999;
+            width: 48px; height: 48px; border-radius: 50%;
+            background: var(--color-primary); color: white; display: none;
+            align-items: center; justify-content: center;
+            box-shadow: 0 4px 20px rgba(37,99,235,0.3); transition: var(--transition);
+            font-size: 1.2rem;
+        }
+        .back-to-top.visible { display: flex; }
+        .back-to-top:hover { transform: translateY(-2px); }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--color-bg-alt); border-top: 1px solid var(--color-border);
+            padding: 40px 24px 24px; margin-top: 40px;
+        }
+        .footer-inner {
+            max-width: var(--max-width); margin: 0 auto;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 32px;
+        }
+        footer h4 { font-weight: 700; margin-bottom: 16px; }
+        footer ul { list-style: none; }
+        footer li { margin-bottom: 8px; }
+        footer a { color: var(--color-text-light); font-size: 0.9rem; }
+        footer a:hover { color: var(--color-primary); }
+        .footer-bottom { text-align: center; margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--color-border); font-size: 0.85rem; color: var(--color-text-light); }
+
+        /* ===== MOBILE MENU ===== */
+        @media (max-width: 768px) {
+            .menu-btn { display: flex; }
+            nav { display: none; position: absolute; top: 70px; left: 0; right: 0; background: var(--color-bg); border-bottom: 1px solid var(--color-border); flex-direction: column; padding: 16px; }
+            nav.open { display: flex; }
+            .header-actions .search-btn { display: none; }
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--color-bg); }
+        ::-webkit-scrollbar-thumb { background: var(--color-text-light); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--color-primary); }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-inner">
+            <div class="logo">Fisionew<span>Blog</span></div>
+            <nav id="main-nav">
+                <a href="#home" data-nav>Início</a>
+                <a href="#artigos" data-nav>Artigos</a>
+                <a href="#videos" data-nav>Vídeos</a>
+                <a href="#contato" data-nav>Contato</a>
+            </nav>
+            <div class="header-actions">
+                <button class="search-btn" id="searchToggle" aria-label="Pesquisar">🔍</button>
+                <button class="theme-btn" id="themeToggle" aria-label="Alternar tema">🌙</button>
+                <button class="menu-btn" id="menuBtn" aria-label="Menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- SEARCH OVERLAY -->
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Pesquisar artigos..." autofocus>
+            <div class="search-results" id="searchResults"></div>
+        </div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Fisioterapia que transforma vidas</h1>
+            <p>Artigos, dicas e informações sobre saúde, bem-estar e tratamentos fisioterapêuticos. Cuide do seu corpo com quem entende.</p>
+            <a href="#artigos" class="btn" data-nav>Ver Artigos</a>
+        </div>
+    </section>
+
+    <!-- WHATSAPP FLOAT -->
+    <a href="https://wa.me/5511999999999?text=Olá! Gostaria de saber mais sobre os tratamentos." class="whatsapp-float" target="_blank" rel="noopener" aria-label="Fale pelo WhatsApp">
+        💬
+    </a>
+
+    <!-- MAIN CONTAINER (Home) -->
+    <div class="main-container" id="mainContainer">
+        <main>
+            <div id="blogHome">
+                <h2 style="margin-bottom:8px;font-size:1.8rem;font-weight:700;">Últimos Artigos</h2>
+                <p style="color:var(--color-text-light);margin-bottom:24px;">Fique por dentro das novidades em fisioterapia e saúde.</p>
+                <div class="blog-grid" id="blogGrid"></div>
+                <div class="pagination" id="pagination"></div>
+            </div>
+            <!-- Artigo completo (SPA) -->
+            <div class="article-view" id="articleView">
+                <div class="article-breadcrumb" id="breadcrumb"></div>
+                <div id="articleContent"></div>
+            </div>
+        </main>
+        <aside>
+            <div class="sidebar-section">
+                <h3>Categorias</h3>
+                <ul id="categoryList"></ul>
+            </div>
+            <div class="sidebar-section">
+                <h3>Posts Populares</h3>
+                <ul id="popularList"></ul>
+            </div>
+            <div class="sidebar-section">
+                <h3>Últimos Posts</h3>
+                <ul id="recentList"></ul>
+            </div>
+        </aside>
+    </div>
+
+    <!-- SEÇÃO VÍDEOS -->
+    <section class="video-section" id="videos">
+        <h2>🎥 Vídeos Recentes</h2>
+        <p>Conteúdo visual para complementar seu conhecimento.</p>
+        <div class="video-grid" id="videoGrid"></div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter">
+        <h2>📩 Receba Nossa Newsletter</h2>
+        <p>Fique por dentro de novos artigos, dicas e promoções.</p>
+        <form class="newsletter-form" id="newsletterForm">
+            <input type="email" placeholder="Seu melhor e-mail" required>
+            <button type="submit">Inscrever</button>
+        </form>
+        <p id="newsletterMsg" style="margin-top:12px;font-size:0.9rem;display:none;"></p>
+    </section>
+
+    <!-- BACK TO TOP -->
+    <button class="back-to-top" id="backToTop" aria-label="Voltar ao topo">↑</button>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-inner">
+            <div>
+                <h4>Fisionew Clínica</h4>
+                <p style="font-size:0.9rem;color:var(--color-text-light);">Referência em fisioterapia e reabilitação. Agende sua consulta e cuide da sua saúde.</p>
+            </div>
+            <div>
+                <h4>Links</h4>
+                <ul>
+                    <li><a href="#home" data-nav>Início</a></li>
+                    <li><a href="#artigos" data-nav>Artigos</a></li>
+                    <li><a href="#videos" data-nav>Vídeos</a></li>
+                    <li><a href="#contato" data-nav>Contato</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contato</h4>
+                <ul>
+                    <li><a href="https://wa.me/5511999999999" target="_blank">WhatsApp: (11) 99999-9999</a></li>
+                    <li><a href="mailto:contato@fisionewclinica.com.br">contato@fisionewclinica.com.br</a></li>
+                    <li>Rua da Saúde, 123 - São Paulo/SP</li>
+                </ul>
+            </div>
+            <div>
+                <h4>Siga-nos</h4>
+                <ul>
+                    <li><a href="#" target="_blank">Instagram</a></li>
+                    <li><a href="#" target="_blank">Facebook</a></li>
+                    <li><a href="#" target="_blank">YouTube</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2025 Fisionew Clínica - Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <script>
+    // ============================================================
+    // DATA LAYER - Todos os dados centralizados aqui
+    // ============================================================
+
+    // Artigos (12 artigos fictícios completos sobre fisioterapia e saúde)
+    const articles = [
+        {
+            id: "fisioterapia-traumas-esportivos",
+            title: "Fisioterapia para Traumas Esportivos: Recuperação Rápida",
+            excerpt: "Descubra como a fisioterapia pode acelerar a recuperação de lesões esportivas e prevenir futuros problemas.",
+            category: "Esportes",
+            tags: ["lesões", "esportes", "recuperação", "fisioterapia"],
+            author: "Dr. Carlos Silva",
+            date: "2025-02-20",
+            readTime: "8 min",
+            image: "https://picsum.photos/800/450?random=10",
+            content: `
+                <h2>Introdução</h2>
+                <p>A fisioterapia esportiva é uma especialidade que visa prevenir e tratar lesões decorrentes da prática esportiva. Com técnicas avançadas, é possível retornar às atividades em menos tempo.</p>
+                <h2>Principais Lesões</h2>
+                <p>As lesões mais comuns incluem entorses, distensões musculares, tendinites e fraturas por estresse. Cada uma exige abordagem específica.</p>
+                <h2>Tratamento</h2>
+                <p>O tratamento envolve desde crioterapia e ultrassom até exercícios funcionais e fortalecimento muscular. O acompanhamento individualizado é essencial.</p>
+                <p>Procure um fisioterapeuta especializado para o melhor plano de tratamento.</p>
+            `
+        },
+        {
+            id: "pilates-reabilitacao-coluna",
+            title: "Pilates na Reabilitação da Coluna: Benefícios Comprovados",
+            excerpt: "O método Pilates é um aliado poderoso no tratamento de dores na coluna. Veja como ele pode ajudar.",
+            category: "Coluna",
+            tags: ["pilates", "coluna", "reabilitação", "postura"],
+            author: "Dra. Ana Costa",
+            date: "2025-02-18",
+            readTime: "6 min",
+            image: "https://picsum.photos/800/450?random=11",
+            content: `
+                <h2>O que é Pilates?</h2>
+                <p>Pilates é um sistema de exercícios que foca no fortalecimento do core, melhora da postura e flexibilidade.</p>
+                <h2>Benefícios para a Coluna</h2>
+                <p>Estudos mostram que o Pilates reduz a dor lombar crônica, melhora o alinhamento da coluna e previne novas lesões.</p>
+                <h2>Indicações</h2>
+                <p>Indicado para pessoas com hérnia de disco, escoliose, cifose e dores musculares. Sempre com supervisão profissional.</p>
+            `
+        },
+        {
+            id: "drenagem-linfatica-pos-operatorio",
+            title: "Drenagem Linfática no Pós-Operatório: Como Funciona",
+            excerpt: "A drenagem linfática manual acelera a recuperação cirúrgica, reduz inchaços e melhora a cicatrização.",
+            category: "Estética",
+            tags: ["drenagem", "pós-operatório", "linfática", "recuperação"],
+            author: "Dra. Mariana Oliveira",
+            date: "2025-02-15",
+            readTime: "7 min",
+            image: "https://picsum.photos/800/450?random=12",
+            content: `
+                <h2>O que é Drenagem Linfática?</h2>
+                <p>Técnica de massagem suave que estimula o sistema linfático, eliminando toxinas e excesso de líquidos.</p>
+                <h2>Benefícios pós-cirúrgicos</h2>
+                <p>Reduz edemas, hematomas e dor; melhora a circulação; acelera a cicatrização. Deve ser feita por profissional habilitado.</p>
+                <h2>Quando começar</h2>
+                <p>Geralmente inicia-se 48h após a cirurgia, com liberação médica. O número de sessões varia conforme o caso.</p>
+            `
+        },
+        {
+            id: "exercicios-fortalecimento-joelho",
+            title: "5 Exercícios para Fortalecer o Joelho e Evitar Lesões",
+            excerpt: "Joelhos fortes são fundamentais para a mobilidade. Conheça exercícios simples e eficazes.",
+            category: "Exercícios",
+            tags: ["joelho", "fortalecimento", "exercícios", "prevenção"],
+            author: "Dr. Paulo Souza",
+            date: "2025-02-12",
+            readTime: "5 min",
+            image: "https://picsum.photos/800/450?random=13",
+            content: `
+                <h2>Importância do Joelho</h2>
+                <p>O joelho suporta grande parte do peso corporal e é propenso a lesões. Fortalecê-lo é essencial.</p>
+                <h2>Exercícios Recomendados</h2>
+                <ul>
+                    <li>Cadeira extensora (com carga leve)</li>
+                    <li>Agachamento com suporte</li>
+                    <li>Elevação de perna deitado</li>
+                    <li>Flexão de joelho com caneleira</li>
+                    <li>Ponte unilateral</li>
+                </ul>
+                <p>Realize com orientação de um fisioterapeuta para evitar sobrecarga.</p>
+            `
+        },
+        {
+            id: "massagem-terapeutica-ansiedade",
+            title: "Massagem Terapêutica no Combate à Ansiedade: Evidências",
+            excerpt: "A massagem terapêutica pode reduzir os níveis de estresse e ansiedade. Saiba como.",
+            category: "Bem-Estar",
+            tags: ["massagem", "ansiedade", "estresse", "relaxamento"],
+            author: "Dra. Carla Mendes",
+            date: "2025-02-10",
+            readTime: "6 min",
+            image: "https://picsum.photos/800/450?random=14",
+            content: `
+                <h2>Conexão Corpo-Mente</h2>
+                <p>A massagem libera endorfinas e reduz o cortisol, promovendo sensação de bem-estar.</p>
+                <h2>Tipos de Massagem</h2>
+                <p>Massagem clássica, relaxante, shiatsu e drenagem linfática são opções. Escolha a que mais se adequa ao seu momento.</p>
+                <h2>Indicações</h2>
+                <p>Indicada para ansiedade leve a moderada, insônia, tensão muscular e fadiga. Consulte um profissional.</p>
+            `
+        },
+        {
+            id: "hidroterapia-artrose",
+            title: "Hidroterapia para Artrose: Alívio sem Impacto",
+            excerpt: "A hidroterapia é uma excelente opção para quem sofre com artrose. Veja os benefícios.",
+            category: "Reabilitação",
+            tags: ["hidroterapia", "artrose", "reabilitação", "água"],
+            author: "Dr. Lucas Almeida",
+            date: "2025-02-08",
+            readTime: "7 min",
+            image: "https://picsum.photos/800/450?random=15",
+            content: `
+                <h2>O que é Hidroterapia?</h2>
+                <p>Utiliza as propriedades da água para facilitar movimentos e reduzir a dor. Ideal para pacientes com artrose.</p>
+                <h2>Benefícios</h2>
+                <p>Melhora a mobilidade, fortalece músculos sem impacto, reduz a rigidez e a dor. A temperatura da água relaxa.</p>
+                <h2>Como funciona</h2>
+                <p>Exercícios orientados por fisioterapeuta em piscina aquecida. Sessões de 30 a 50 minutos.</p>
+            `
+        },
+        {
+            id: "reabilitacao-pos-covid",
+            title: "Reabilitação Pós-COVID: Recuperando a Capacidade Respiratória",
+            excerpt: "Muitos pacientes precisam de fisioterapia respiratória após a COVID-19. Entenda o processo.",
+            category: "Respiratório",
+            tags: ["covid", "respiratório", "reabilitação", "fisioterapia"],
+            author: "Dra. Fernanda Rocha",
+            date: "2025-02-05",
+            readTime: "8 min",
+            image: "https://picsum.photos/800/450?random=16",
+            content: `
+                <h2>Sequelas Respiratórias</h2>
+                <p>A COVID-19 pode deixar sequelas como falta de ar, fadiga e fraqueza muscular.</p>
+                <h2>Fisioterapia Respiratória</h2>
+                <p>Técnicas como reexpansão pulmonar, exercícios diafragmáticos e fortalecimento dos músculos inspiratórios ajudam na recuperação.</p>
+                <h2>Resultados</h2>
+                <p>Melhora da capacidade pulmonar, qualidade de vida e retorno às atividades diárias.</p>
+            `
+        },
+        {
+            id: "ergonomia-home-office",
+            title: "Ergonomia no Home Office: Dicas para Evitar Dores",
+            excerpt: "Trabalhar em casa exige cuidados com a postura. Confira dicas de ergonomia.",
+            category: "Postura",
+            tags: ["ergonomia", "home office", "postura", "dores"],
+            author: "Dr. Rafael Lima",
+            date: "2025-02-02",
+            readTime: "5 min",
+            image: "https://picsum.photos/800/450?random=17",
+            content: `
+                <h2>Configuração do Ambiente</h2>
+                <p>Mesa na altura correta, cadeira com suporte lombar, monitor no nível dos olhos.</p>
+                <h2>Micro pausas</h2>
+                <p>A cada 50 minutos, levante-se, alongue-se e mude de posição. Pequenas pausas previnem dores.</p>
+                <h2>Exercícios Rápidos</h2>
+                <p>Alongamentos para pescoço, ombros e punhos. São simples e eficazes.</p>
+            `
+        },
+        {
+            id: "acupuntura-tratamento-dor",
+            title: "Acupuntura como Tratamento Complementar na Fisioterapia",
+            excerpt: "A acupuntura pode potencializar os resultados da fisioterapia no tratamento da dor crônica.",
+            category: "Terapias",
+            tags: ["acupuntura", "dor", "complementar", "fisioterapia"],
+            author: "Dra. Juliana Carvalho",
+            date: "2025-01-28",
+            readTime: "7 min",
+            image: "https://picsum.photos/800/450?random=18",
+            content: `
+                <h2>O que é Acupuntura?</h2>
+                <p>Técnica milenar chinesa que insere agulhas em pontos específicos para estimular a cura.</p>
+                <h2>Combinação com Fisioterapia</h2>
+                <p>Reduz a dor, relaxa a musculatura e acelera a recuperação. Muitos profissionais já integram as abordagens.</p>
+                <h2>Indicações</h2>
+                <p>Dores musculoesqueléticas, fibromialgia, cefaleia tensional e lombalgia.</p>
+            `
+        },
+        {
+            id: "tratamento-escoliose-adolescente",
+            title: "Tratamento da Escoliose em Adolescentes: Abordagem Atual",
+            excerpt: "A escoliose na adolescência pode ser tratada com fisioterapia e órteses. Saiba mais.",
+            category: "Coluna",
+            tags: ["escoliose", "adolescente", "coluna", "tratamento"],
+            author: "Dr. Marcos Pereira",
+            date: "2025-01-25",
+            readTime: "7 min",
+            image: "https://picsum.photos/800/450?random=19",
+            content: `
+                <h2>Diagnóstico Precoce</h2>
+                <p>O teste de inclinação (Adam) e a radiografia confirmam a escoliose. Quanto mais cedo, melhor o prognóstico.</p>
+                <h2>Tratamento Fisioterápico</h2>
+                <p>Exercícios de fortalecimento, alongamento e correção postural. Em casos moderados, uso de colete.</p>
+                <h2>Expectativas</h2>
+                <p>Com acompanhamento adequado, a maioria dos adolescentes tem boa evolução sem cirurgia.</p>
+            `
+        },
+        {
+            id: "fisioterapia-geriatrica",
+            title: "Fisioterapia Geriátrica: Qualidade de Vida na Terceira Idade",
+            excerpt: "A fisioterapia ajuda idosos a manterem mobilidade, força e independência.",
+            category: "Idosos",
+            tags: ["geriátrica", "idoso", "qualidade de vida", "mobilidade"],
+            author: "Dr. Roberto Nunes",
+            date: "2025-01-22",
+            readTime: "6 min",
+            image: "https://picsum.photos/800/450?random=20",
+            content: `
+                <h2>Envelhecimento Ativo</h2>
+                <p>A fisioterapia previne quedas, melhora o equilíbrio e trata dores crônicas comuns na terceira idade.</p>
+                <h2>Exercícios Recomendados</h2>
+                <p>Alongamentos suaves, fortalecimento muscular, treino de marcha e atividades funcionais.</p>
+                <h2>Benefícios</h2>
+                <p>Mais autonomia, menor risco de fraturas e melhor saúde mental.</p>
+            `
+        },
+        {
+            id: "tapete-neurossensorial",
+            title: "Tapete Neurossensorial: Estimulação para Crianças com Atraso Motor",
+            excerpt: "Tapetes sensoriais ajudam no desenvolvimento motor e sensorial de crianças. Entenda como usar.",
+            category: "Pediatria",
+            tags: ["tapete sensorial", "pediatria", "estimulação", "motor"],
+            author: "Dra. Patrícia Alves",
+            date: "2025-01-20",
+            readTime: "5 min",
+            image: "https://picsum.photos/800/450?random=21",
+            content: `
+                <h2>O que é?</h2>
+                <p>Tapete com texturas, cores e sons que estimulam os sentidos e a coordenação motora infantil.</p>
+                <h2>Indicações</h2>
+                <p>Crianças com atraso no desenvolvimento, TEA, síndrome de Down ou paralisia cerebral.</p>
+                <h2>Como usar</h2>
+                <p>Com supervisão, explorando diferentes estímulos. A fisioterapia pediátrica potencializa os resultados.</p>
+            `
+        }
+    ];
+
+    // Categorias extraídas automaticamente
+    const categories = [...new Set(articles.map(a => a.category))];
+
+    // Vídeos (simulados, usando thumbnails)
+    const videos = [
+        { title: "Exercícios para coluna lombar", thumb: "https://picsum.photos/320/180?random=30" },
+        { title: "Massagem relaxante passo a passo", thumb: "https://picsum.photos/320/180?random=31" },
+        { title: "Reabilitação de joelho: melhores práticas", thumb: "https://picsum.photos/320/180?random=32" },
+        { title: "Pilates para iniciantes", thumb: "https://picsum.photos/320/180?random=33" },
+        { title: "Drenagem linfática caseira", thumb: "https://picsum.photos/320/180?random=34" },
+        { title: "Fisioterapia respiratória pós-COVID", thumb: "https://picsum.photos/320/180?random=35" }
+    ];
+
+    // ============================================================
+    // RENDER FUNCTIONS
+    // ============================================================
+
+    function renderArticleCard(article) {
+        return `
+            <div class="blog-card" data-id="${article.id}">
+                <img src="${article.image}" alt="${article.title}" loading="lazy">
+                <div class="card-body">
+                    <span class="card-category">${article.category}</span>
+                    <h2 class="card-title">${article.title}</h2>
+                    <p class="card-excerpt">${article.excerpt}</p>
+                    <div class="card-meta">
+                        <span>✍️ ${article.author}</span>
+                        <span>📅 ${article.date}</span>
+                        <span>⏱ ${article.readTime}</span>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function renderVideoCard(video, index) {
+        return `
+            <div class="video-card">
+                <img src="${video.thumb}" alt="${video.title}" loading="lazy">
+                <div class="card-body">
+                    <h3>${video.title}</h3>
+                </div>
+            </div>
+        `;
+    }
+
+    function renderCategoryItem(cat) {
+        return `<li><a href="#" data-category="${cat}">📂 ${cat}</a></li>`;
+    }
+
+    function renderPopularItem(article) {
+        return `
+            <li>
+                <a href="#" data-id="${article.id}" class="popular-item">
+                    <img src="${article.image}" alt="${article.title}" loading="lazy">
+                    <span>${article.title}</span>
+                </a>
+            </li>
+        `;
+    }
+
+    function renderRecentItem(article) {
+        return `<li><a href="#" data-id="${article.id}">${article.title}</a></li>`;
+    }
+
+    function renderPagination(currentPage, totalPages) {
+        let btns = '';
+        for (let i = 1; i <= totalPages; i++) {
+            btns += `<button class="${i === currentPage ? 'active' : ''}" data-page="${i}">${i}</button>`;
+        }
+        return btns;
+    }
+
+    function renderFullArticle(article) {
+        const breadcrumb = `<a href="#" id="backHome">Início</a> / <span>${article.category}</span> / <span>${article.title}</span>`;
+        const shareText = encodeURIComponent(`Leia o artigo: ${article.title}`);
+        const shareUrl = encodeURIComponent(window.location.href.split('?')[0] + '?artigo=' + article.id);
+        return `
+            <div class="article-header">
+                <h1>${article.title}</h1>
+                <div class="article-meta">
+                    <span>✍️ ${article.author}</span>
+                    <span>📅 ${article.date}</span>
+                    <span>⏱ ${article.readTime}</span>
+                </div>
+                <div class="article-tags">
+                    ${article.tags.map(t => `<span>#${t}</span>`).join('')}
+                </div>
+            </div>
+            <img src="${article.image}" alt="${article.title}" class="article-image" loading="lazy">
+            <div class="article-content">${article.content}</div>
+            <div class="share-buttons">
+                <button onclick="window.open('https://twitter.com/intent/tweet?text=${shareText}&url=${shareUrl}', '_blank')">🐦 Twitter</button>
+                <button onclick="window.open('https://www.facebook.com/sharer/sharer.php?u=${shareUrl}', '_blank')">📘 Facebook</button>
+                <button onclick="navigator.clipboard.writeText(window.location.href.split('?')[0] + '?artigo=' + '${article.id}'); alert('Link copiado!')">🔗 Copiar Link</button>
+            </div>
+            <div class="comments">
+                <h3>💬 Comentários</h3>
+                <div id="commentList"></div>
+                <form class="comment-form" id="commentForm">
+                    <input type="text" placeholder="Seu nome" required>
+                    <textarea rows="3" placeholder="Seu comentário" required></textarea>
+                    <button type="submit">Enviar Comentário</button>
+                </form>
+            </div>
+            <div class="related">
+                <h3>Artigos Relacionados</h3>
+                <div class="related-grid" id="relatedGrid"></div>
+            </div>
+        `;
+    }
+
+    // ============================================================
+    // STATE
+    // ============================================================
+
+    let currentPage = 1;
+    const perPage = 6;
+    let filteredArticles = [...articles];
+    let currentArticleId = null;
+
+    // ============================================================
+    // MOUNT FUNCTIONS
+    // ============================================================
+
+    function mountBlog() {
+        const grid = document.getElementById('blogGrid');
+        const pagination = document.getElementById('pagination');
+        const totalPages = Math.ceil(filteredArticles.length / perPage);
+        const start = (currentPage - 1) * perPage;
+        const pageArticles = filteredArticles.slice(start, start + perPage);
+        grid.innerHTML = pageArticles.map(renderArticleCard).join('');
+        pagination.innerHTML = renderPagination(currentPage, totalPages);
+        // Atualizar URL sem reload
+        const params = new URLSearchParams(window.location.search);
+        if (currentPage > 1) params.set('page', currentPage);
+        else params.delete('page');
+        const newUrl = window.location.pathname + (params.toString() ? '?' + params.toString() : '');
+        window.history.replaceState({}, '', newUrl);
+
+        // Sidebar
+        document.getElementById('categoryList').innerHTML = categories.map(renderCategoryItem).join('');
+        // Populares: ordenar por data decrescente e pegar os 4 primeiros
+        const popular = [...articles].sort((a,b) => new Date(b.date) - new Date(a.date)).slice(0,4);
+        document.getElementById('popularList').innerHTML = popular.map(renderPopularItem).join('');
+        const recent = [...articles].sort((a,b) => new Date(b.date) - new Date(a.date)).slice(0,5);
+        document.getElementById('recentList').innerHTML = recent.map(renderRecentItem).join('');
+    }
+
+    function mountVideos() {
+        document.getElementById('videoGrid').innerHTML = videos.map(renderVideoCard).join('');
+    }
+
+    // ============================================================
+    // NAVEGAÇÃO SPA
+    // ============================================================
+
+    function showArticle(articleId) {
+        const article = articles.find(a => a.id === articleId);
+        if (!article) return;
+        currentArticleId = articleId;
+        document.getElementById('blogHome').style.display = 'none';
+        document.getElementById('articleView').classList.add('active');
+        document.getElementById('breadcrumb').innerHTML = `<a href="#" id="backHome">Início</a> / <span>${article.category}</span> / <span>${article.title}</span>`;
+        document.getElementById('articleContent').innerHTML = renderFullArticle(article);
+        // Comentários simulados
+        document.getElementById('commentList').innerHTML = `
+            <div class="comment"><span class="author">Maria Luísa</span><p class="text">Artigo muito esclarecedor! Obrigada.</p><span class="date">Há 2 dias</span></div>
+            <div class="comment"><span class="author">João Pedro</span><p class="text">Ótimo conteúdo. Gostaria de mais dicas práticas.</p><span class="date">Há 1 semana</span></div>
+        `;
+        // Artigos relacionados (mesma categoria, excluindo o atual)
+        const related = articles.filter(a => a.category === article.category && a.id !== article.id).slice(0,4);
+        document.getElementById('relatedGrid').innerHTML = related.map(r => `
+            <div class="blog-card" data-id="${r.id}" style="cursor:pointer;">
+                <img src="${r.image}" alt="${r.title}" loading="lazy" style="height:120px;">
+                <div class="card-body" style="padding:12px;">
+                    <h4 style="font-size:0.9rem;font-weight:600;">${r.title}</h4>
+                </div>
+            </div>
+        `).join('');
+        const params = new URLSearchParams(window.location.search);
+        params.set('artigo', articleId);
+        window.history.pushState({}, '', window.location.pathname + '?' + params.toString());
+        window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+
+    function showHome() {
+        document.getElementById('blogHome').style.display = 'block';
+        document.getElementById('articleView').classList.remove('active');
+        currentArticleId = null;
+        const params = new URLSearchParams(window.location.search);
+        params.delete('artigo');
+        window.history.pushState({}, '', window.location.pathname + (params.toString() ? '?' + params.toString() : ''));
+        mountBlog();
+        window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+
+    // ============================================================
+    // EVENT DELEGATION (Cliques)
+    // ============================================================
+
+    document.addEventListener('click', function(e) {
+        // Blog card -> abrir artigo
+        const card = e.target.closest('.blog-card[data-id]');
+        if (card) {
+            e.preventDefault();
+            const id = card.getAttribute('data-id');
+            showArticle(id);
+            return;
+        }
+        // Links com data-id (sidebar recentes/populares)
+        const link = e.target.closest('a[data-id]');
+        if (link) {
+            e.preventDefault();
+            const id = link.getAttribute('data-id');
+            showArticle(id);
+            return;
+        }
+        // Links com data-category (filtro)
+        const catLink = e.target.closest('a[data-category]');
+        if (catLink) {
+            e.preventDefault();
+            const cat = catLink.getAttribute('data-category');
+            filteredArticles = articles.filter(a => a.category === cat);
+            currentPage = 1;
+            mountBlog();
+            window.scrollTo({top: document.getElementById('blogGrid').offsetTop - 100, behavior: 'smooth'});
+            return;
+        }
+        // Paginação
+        const pageBtn = e.target.closest('#pagination button[data-page]');
+        if (pageBtn) {
+            e.preventDefault();
+            currentPage = parseInt(pageBtn.getAttribute('data-page'));
+            mountBlog();
+            window.scrollTo({top: document.getElementById('blogGrid').offsetTop - 100, behavior: 'smooth'});
+            return;
+        }
+        // Back home (breadcrumb ou link interno)
+        const backHome = e.target.closest('#backHome');
+        if (backHome) {
+            e.preventDefault();
+            showHome();
+            return;
+        }
+        // Links de navegação (data-nav)
+        const navLink = e.target.closest('[data-nav]');
+        if (navLink) {
+            e.preventDefault();
+            const href = navLink.getAttribute('href');
+            if (href === '#home') showHome();
+            else if (href === '#artigos') window.scrollTo({top: document.getElementById('mainContainer').offsetTop - 70, behavior: 'smooth'});
+            else if (href === '#videos') window.scrollTo({top: document.getElementById('videos').offsetTop - 70, behavior: 'smooth'});
+            else if (href === '#contato') window.scrollTo({top: document.getElementById('footer').offsetTop - 70, behavior: 'smooth'});
+            // Fechar menu mobile
+            document.getElementById('main-nav').classList.remove('open');
+            return;
+        }
+        // Fechar search overlay ao clicar fora
+        const overlay = document.getElementById('searchOverlay');
+        if (e.target === overlay) {
+            overlay.classList.remove('active');
+            document.getElementById('searchInput').value = '';
+            document.getElementById('searchResults').innerHTML = '';
+        }
+    });
+
+    // ============================================================
+    // SEARCH
+    // ============================================================
+
+    const searchToggle = document.getElementById('searchToggle');
+    const searchOverlay = document.getElementById('searchOverlay');
+    const searchInput = document.getElementById('searchInput');
+    const searchResults = document.getElementById('searchResults');
+
+    searchToggle.addEventListener('click', function(e) {
+        e.stopPropagation();
+        searchOverlay.classList.toggle('active');
+        if (searchOverlay.classList.contains('active')) {
+            setTimeout(() => searchInput.focus(), 100);
+        } else {
+            searchInput.value = '';
+            searchResults.innerHTML = '';
+        }
+    });
+
+    searchInput.addEventListener('input', function() {
+        const query = this.value.toLowerCase().trim();
+        if (!query) { searchResults.innerHTML = ''; return; }
+        const results = articles.filter(a =>
+            a.title.toLowerCase().includes(query) ||
+            a.excerpt.toLowerCase().includes(query) ||
+            a.tags.some(t => t.toLowerCase().includes(query))
+        );
+        if (results.length === 0) {
+            searchResults.innerHTML = '<p style="color:var(--color-text-light);">Nenhum artigo encontrado.</p>';
+        } else {
+            searchResults.innerHTML = results.map(a => `<a href="#" data-id="${a.id}">${a.title}</a>`).join('');
+        }
+    });
+
+    // ============================================================
+    // THEME (modo escuro)
+    // ============================================================
+
+    const themeToggle = document.getElementById('themeToggle');
+    let theme = localStorage.getItem('theme') || 'light';
+    if (theme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        themeToggle.textContent = '☀️';
+    } else {
+        themeToggle.textContent = '🌙';
+    }
+    themeToggle.addEventListener('click', function() {
+        const current = document.documentElement.getAttribute('data-theme');
+        if (current === 'dark') {
+            document.documentElement.removeAttribute('data-theme');
+            localStorage.setItem('theme', 'light');
+            themeToggle.textContent = '🌙';
+        } else {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            localStorage.setItem('theme', 'dark');
+            themeToggle.textContent = '☀️';
+        }
+    });
+
+    // ============================================================
+    // NEWSLETTER
+    // ============================================================
+
+    document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const msg = document.getElementById('newsletterMsg');
+        msg.textContent = '✅ Inscrição realizada com sucesso! Obrigado.';
+        msg.style.display = 'block';
+        this.reset();
+        setTimeout(() => { msg.style.display = 'none'; }, 5000);
+    });
+
+    // ============================================================
+    // COMENTÁRIO FORM
+    // ============================================================
+
+    document.getElementById('commentForm')?.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name = this.querySelector('input').value;
+        const text = this.querySelector('textarea').value;
+        const list = document.getElementById('commentList');
+        const div = document.createElement('div');
+        div.className = 'comment';
+        div.innerHTML = `<span class="author">${name}</span><p class="text">${text}</p><span class="date">Agora mesmo</span>`;
+        list.prepend(div);
+        this.reset();
+    });
+
+    // ============================================================
+    // BACK TO TOP
+    // ============================================================
+
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', function() {
+        if (window.scrollY > 500) {
+            backToTop.classList.add('visible');
+        } else {
+            backToTop.classList.remove('visible');
+        }
+    });
+    backToTop.addEventListener('click', function() {
+        window.scrollTo({top: 0, behavior: 'smooth'});
+    });
+
+    // ============================================================
+    // SCROLL REVEAL (usando Intersection Observer)
+    // ============================================================
+
+    const revealElements = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    revealElements.forEach(el => observer.observe(el));
+
+    // Também observar cards do grid (já existentes)
+    function observeNewCards() {
+        document.querySelectorAll('.blog-card, .video-card').forEach(el => {
+            if (!el.classList.contains('reveal')) {
+                el.classList.add('reveal');
+                observer.observe(el);
+            }
+        });
+    }
+    // Observar após mount
+    const mountObserver = new MutationObserver(() => {
+        observeNewCards();
+    });
+    mountObserver.observe(document.getElementById('blogGrid'), { childList: true, subtree: true });
+
+    // ============================================================
+    // LAZY LOADING (Intersection Observer para imagens)
+    // ============================================================
+
+    const lazyObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const img = entry.target;
+                img.src = img.dataset.src || img.src; // já está no src
+                img.classList.remove('lazy');
+                lazyObserver.unobserve(img);
+            }
+        });
+    }, { rootMargin: '100px' });
+    // Aplicar a todas as imagens com loading="lazy"
+    document.querySelectorAll('img[loading="lazy"]').forEach(img => lazyObserver.observe(img));
+
+    // ============================================================
+    // MOBILE MENU
+    // ============================================================
+
+    document.getElementById('menuBtn').addEventListener('click', function(e) {
+        e.stopPropagation();
+        document.getElementById('main-nav').classList.toggle('open');
+    });
+    // Fechar menu ao clicar fora
+    document.addEventListener('click', function(e) {
+        const nav = document.getElementById('main-nav');
+        const btn = document.getElementById('menuBtn');
+        if (!nav.contains(e.target) && !btn.contains(e.target)) {
+            nav.classList.remove('open');
+        }
+    });
+
+    // ============================================================
+    // HANDLE BROWSER BACK/FORWARD (popstate)
+    // ============================================================
+
+    window.addEventListener('popstate', function() {
+        const params = new URLSearchParams(window.location.search);
+        const artigo = params.get('artigo');
+        if (artigo) {
+            showArticle(artigo);
+        } else {
+            showHome();
+        }
+    });
+
+    // ============================================================
+    // INIT - Verificar URL ao carregar
+    // ============================================================
+
+    function init() {
+        mountBlog();
+        mountVideos();
+        observeNewCards();
+        const params = new URLSearchParams(window.location.search);
+        const artigo = params.get('artigo');
+        const page = params.get('page');
+        if (artigo) {
+            showArticle(artigo);
+        } else if (page) {
+            currentPage = parseInt(page);
+            mountBlog();
+        }
+    }
+    init();
+    </script>
+</body>
+</html>
